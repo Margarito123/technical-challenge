@@ -1,0 +1,215 @@
+<div class="transaction-page">
+  <div class="container">
+
+    <div class="header mb-4">
+      <div>
+        <h2>Registro de Transacciones</h2>
+        <p>Sistema de Procesamiento de Transacciones</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-lg-7">
+        <div class="card custom-card">
+          <div class="card-body">
+
+            <form [formGroup]="form" (ngSubmit)="save()">
+
+              <div class="mb-3">
+                <label class="form-label">Operación:</label>
+                <input class="form-control" formControlName="operacion">
+
+                @if(form.get('operacion')?.touched && form.get('operacion')?.hasError('required')){
+                  <div class="text-danger mt-1">La operación es obligatoria.</div>
+                }
+
+                @if(form.get('operacion')?.touched && form.get('operacion')?.hasError('pattern')){
+                  <div class="text-danger mt-1">Solo se permiten letras.</div>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Importe:</label>
+                <input class="form-control" formControlName="importe">
+
+                @if(form.get('importe')?.touched && form.get('importe')?.hasError('required')){
+                  <div class="text-danger mt-1">El importe es obligatorio.</div>
+                }
+
+                @if(form.get('importe')?.touched && form.get('importe')?.hasError('pattern')){
+                  <div class="text-danger mt-1">Debe ingresar un importe válido.</div>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Cliente:</label>
+                <input class="form-control" formControlName="cliente">
+
+                @if(form.get('cliente')?.touched && form.get('cliente')?.hasError('required')){
+                  <div class="text-danger mt-1">El cliente es obligatorio.</div>
+                }
+
+                @if(form.get('cliente')?.touched && form.get('cliente')?.hasError('pattern')){
+                  <div class="text-danger mt-1">Solo se permiten letras.</div>
+                }
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label">Secreto:</label>
+                <input type="password" class="form-control" formControlName="secreto">
+
+                @if(form.get('secreto')?.touched && form.get('secreto')?.hasError('required')){
+                  <div class="text-danger mt-1">El secreto es obligatorio.</div>
+                }
+              </div>
+
+              @if(form.invalid){
+                <div class="alert alert-warning py-2">
+                  Complete correctamente todos los campos para habilitar el registro.
+                </div>
+              }
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-lg w-100"
+                [disabled]="form.invalid">
+                Registrar Transacción
+              </button>
+
+            </form>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        @if(successMessage){
+          <div class="alert alert-success">
+            {{ successMessage }}
+          </div>
+        }
+
+        @if(errorMessage){
+          <div class="alert alert-danger">
+            {{ errorMessage }}
+          </div>
+        }
+
+        @if(response){
+          <div class="card result-card">
+            <div class="card-body">
+              <h5 class="mb-4">Última Transacción</h5>
+
+              <div class="result-row">
+                <span>ID</span>
+                <strong>{{ response.id }}</strong>
+              </div>
+
+              <div class="result-row">
+                <span>Referencia</span>
+                <strong>{{ response.referencia }}</strong>
+              </div>
+
+              <div class="result-row">
+                <span>Estatus</span>
+                <strong class="status">{{ response.estatus }}</strong>
+              </div>
+
+              <div class="result-row">
+                <span>Operación</span>
+                <strong>{{ response.operacion }}</strong>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+    </div>
+
+    <div class="card table-card mt-4">
+      <div class="card-body">
+
+        <div class="table-header">
+          <div>
+            <h5>Transacciones registradas</h5>
+            <small>Total: {{ totalElements }} | Orden: ID descendente</small>
+          </div>
+
+          <select
+            class="form-select page-size"
+            [value]="size"
+            (change)="changePageSize($event)">
+            <option value="5">5 registros</option>
+            <option value="10">10 registros</option>
+            <option value="20">20 registros</option>
+          </select>
+        </div>
+
+        @if(tableErrorMessage){
+          <div class="alert alert-danger mt-3">
+            {{ tableErrorMessage }}
+          </div>
+        }
+
+        <div class="table-responsive mt-3">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Operación</th>
+                <th>Cliente</th>
+                <th>Importe</th>
+                <th>Referencia</th>
+                <th>Estatus</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for(item of transactions; track item.id){
+                <tr>
+                  <td>{{ item.id }}</td>
+                  <td>{{ item.operacion }}</td>
+                  <td>{{ item.cliente }}</td>
+                  <td>{{ item.importe }}</td>
+                  <td>{{ item.referencia }}</td>
+                  <td>
+                    <span class="status">{{ item.estatus }}</span>
+                  </td>
+                </tr>
+              }
+
+              @if(transactions.length === 0){
+                <tr>
+                  <td colspan="6" class="text-center text-muted">
+                    No hay transacciones registradas.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination-actions">
+          <button
+            class="btn btn-outline-secondary"
+            (click)="previousPage()"
+            [disabled]="page === 0">
+            Anterior
+          </button>
+
+          <span>Página {{ page + 1 }} de {{ totalPages || 1 }}</span>
+
+          <button
+            class="btn btn-outline-secondary"
+            (click)="nextPage()"
+            [disabled]="page + 1 >= totalPages">
+            Siguiente
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

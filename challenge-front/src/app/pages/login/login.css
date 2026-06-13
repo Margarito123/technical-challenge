@@ -1,0 +1,38 @@
+.auth-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #1d4ed8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 36px;
+}
+
+.logo-circle {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #1d4ed8;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+h2 {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+p {
+  color: #64748b;
+}

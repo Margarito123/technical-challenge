@@ -1,0 +1,26 @@
+# Maven
+**/target/
+
+# Angular
+**/node_modules/
+**/.angular/
+**/dist/
+
+# Eclipse / STS
+.project
+.classpath
+.settings/
+.metadata/
+
+# IntelliJ
+.idea/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
